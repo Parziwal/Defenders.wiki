@@ -50,3 +50,46 @@ A rendszer biztonsági követelményei a CIA és AAA kategóriába sorolhatók:
     * Bejelentkezési próbálkozások
     * Sikeres bejelentkezés
     * Műveletek CAFF fájlokkal (feltöltés, letöltés, keresés, megjegyzés, módosítások, törlés)
+
+## Threat assessment
+
+A threat assessment két fő részből áll, az egyik az assetek azonosítása, a másik az ezekre vonatkozó veszélyek felvázolása a STRIDE keretrendszer alapján.
+
+### Assetek azonosítása
+
+Három fajta asset típust különbözetünk meg az alábbiak szerint.
+
+#### Fizikai assetek
+
+A rendszer üzembe helyezéséhez szükség van szerverekre, amin az alkalmazásunk futni fog, és olyan hálózati eszközökre, amin keresztül elérhető lesz a felhasználók számára.
+
+#### Emberi assetek
+
+Az emberi assetek közé tartoznak a felhasználók, akik az alkalmazásunkat használni fogják. A rendszerben két fajta felhasználót definiáltunk a fentebb lévő use case diagramokon: az általános és az admin típusú felhasználókat. Az alkalmazásban lévő funkciókat megkötésekkel érhetik el ezen felhasználók, méghozzá be kell hozzá jelentkezniük.
+
+#### Logikai assetek
+
+A rendszert a felhasználók böngészőn keresztül fogják használni. Az alkalmazás funkcióinak eléréséhez a felhasználóknak hitelesíteni kell magukat, ezért szükség lesz egy authentikációs komponensre. Az authentikációs komponens a felhasználó adataihoz a felhasználói adatkezelő elemen keresztül férhet hozzá, ami egy adatbázisban kezeli ezeket az adatokat. A felhasználók is ezen komponens segítségével kérdezhetik le és módosíthatják személyes adataikat. A rendszerben lévő CAFF kezelő komponens menedzseli a CAFF fájlokat, mint keresés, feltöltés, letöltés, törlés és megjegyzések kezelése. A CAFF parser natív komponens által dolgozza fel ezen fájlokat és a felhasználó számára értelmezhető formátumra hozza. Az alkalmazás egyes műveleteinek engedélyezését vagy tiltását a hozzáférés védelmi komponens biztosítja. Így például a felhasználók nem férhetnek hozzá egymás személyes adataihoz, illetve csak az adminnak van jogosultsága a CAFF fájlok és megjegyzéseik módosításához és törléséhez. Végül van egy naplózó komponens, ami a az alkalmazásban végzett műveleteket rögzíti egy log fájlba.
+
+![System data flow diagram](https://github.com/Parziwal/Defenders/blob/main/images/system_data_flow_diagram.jpg)
+
+### Támadó modell
+
+A támadó modellben az egyes assetek gyengeségeit mérjük fel és azt hogy milyen veszélyeknek vannak kitéve a STRIDE keretrendszer segítségével.
+
+- Megszemélyesítés (spoofing)
+    - Egy általános típusú felhasználó admint személyesít meg, és megpróbál egy CAFF fájlt vagy annak a megjegyzését törölni, módosítani.
+    - Egy fehasználó egy másik felhasználót személyesít meg, hogy hozzáférjen a személyes adataihoz.
+    - A támadók hozzáférést szereznek a rendszer egyik komponenséhez és megpróbálják azt megszemélyesíteni.
+- Hamisítás (tampering)
+    - A támadó implementációs sérülékenysét kihasználva megváltoztatja a komponensek viselkedését.
+    - A támadó hamis adatot helyez el az adatbázisban. Megváltoztatja a felhasználó jogosultságát, vagy hamis CAFF fájlt ad az alkalmazáshoz, ami akár kártékony kódot is tartalmazhat.
+- Tevékenységek letagadása (repudiation)
+    - A felhasználó végrehajt egy műveletet, ami nem kerül naplózásra, így később nem lesz visszakereshető, hogy ki és mikor végezte el a tevékenységet.
+    - Admin visszaél a jogosultságával és kitörli a CAFF fájlokat, de ez nincs naplózva, így nem tudjuk visszakeresni ki tette.
+- Információ szivárgás (information disclosure)
+    - Az alkalmazásban tárolt személyes felhasználói adatok kikerülnek. 
+- Szolgáltatás megtagadás (denial of service)
+    - Az alkalmazást túlterheléses támadás éri, ami megbénítja a rendszert. 
+- Jogosultsági szint növelés (elevation of privilige)
+    - Egy általános jogkörű felhasználó valamilyen támadás révén (pl.: hamisítás, natív komponens kihasználása) admin jogosultságot szerez a rendszerben, így módosíthatja és törölheti a CAFF fájlokat és megjegyzéseket.
