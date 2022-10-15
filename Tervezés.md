@@ -97,3 +97,21 @@ A támadó modellben az egyes assetek gyengeségeit mérjük fel és azt hogy mi
 ## Szükséges biztonsági funkcionalitások
 
 Az alkalmazás funkcióihoz csak hitelesített felhasználók férhetnek hozzá. A hitelesítés böngészőn keresztül történik jelszó alapú authentikációval. A felhasználói fiókok biztonságának növelése érdekében a jelszavak formátumára szabályokat vezetünk be: legalább 8 karaktert hosszúnak kell lenniük, kis- és nagy betűt, valamint speciális karaktert is kell tartalmazniuk. A rendszerben kétféle szerepkört különböztetünk meg általános és admin jogkörű felhasználókat, így az egyes műveletek végrehajtása előtt ellenőriznünk kell az aktuális felhasználó jogosultságát az autorizációs mechanizmus segítségével. Az alkalmazásban az adminisztrátorok teljes jogkörrel rendelkeznek és minden funkcióhoz hozzáférhetnek, így annak érdekében, hogy ne éljenek ezzel vissza és a tetteikért felelőségre vonhatók legyenek a végrehajtott műveleteket naplózni kell. A felhasználók személyes adatait a szivárgás és az illetéktelen hozzáférés ellen védeni kell titkosítással, illetve a jelszavakat hashelve és sózva kell eltárolni. A felhasználó böngészője és a szerver között biztonságos kapcsolatot kell biztosítanunk a lehallgatás és a megszemélyesítéses támadások ellen.
+
+## Architektúra tervek
+
+...
+
+## Tesztelési tervek
+
+Az fentebb definiált funkcionális és biztonsági követelmények ellenőrzését az alábbiak szerint tervezzük megvalósítani.
+
+A szerver oldalt a tesztelés szempontjából két részre bontottuk. Az egyik a natív CAFF parser, a másik az ASP.NET backend alkalmazás, ami majd ezt a parsert fogja használni.
+
+A CAFF parser C++ nyelven fog készülni, ami teljesítmény szempontjából nagy optimalizációra ad lehetőséget, de a memória kezelésre nagyon oda kell figyelni. A parser komponenst a gyakorlaton ismertet [Valgrind](https://valgrind.org) és [American fuzzy lop](https://github.com/google/AFL) analízis eszközökkel fogjuk megvizsgálni. A Valgrind eszközt memóriaszivárgás érzékeléshez és annak debugolásához fogjuk használni, az American fuzzy lop programot pedig brute-force fuzzoláshoz, vagyis véletlenszerű bemeneti értékek előállításához és kipróbálásához. Emellett a fejlesztéshez során a Microsoft által ajánlott [Security Best Practices for C++](https://learn.microsoft.com/en-us/cpp/security/security-best-practices-for-cpp?view=msvc-170) ajánlásait fogjuk követni, aminek egy részét a Microsoft C++ fordítója alapból is biztosítja.
+
+Az ASP.NET backend alkalmazásunkat funkciónként unit tesztekkel és integrációs tesztekkel fogjuk verifikálni. A biztonsági szempontokat a [.NET Secure coding guidelines](https://learn.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines) ajánlásai alapján igyekszünk szem előtt tartani, de nagy részt ezeket a .NET beépítetten biztosítja számunkra.
+
+Az alkalmazás frontend részét Angular keretrendszer segítségével fogjuk megvalósítani. A számunkra szükséges biztonsági követelményeket az Angular beépítetten biztosítja, de [ezeket az irányelveket](https://angular.io/guide/security) igyekszünk szem előtt tartani.
+
+Végezetül a teljes kódbázis, vagyis a natív C++ komponens, az ASP.NET backend és Angular frontend statikus analízisére a [SonarCloud](https://sonarcloud.io)-ot fogjuk használni, amit a CI pipeline-ba is beintegrálunk, hogy a fejlesztés során azonnali visszajelzéseket kapjunk a kódminőséggel, kódolási stílussal, biztonsággal és karbantarthatósággal kapcsolatban.
