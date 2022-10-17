@@ -107,31 +107,40 @@ Az alábbi képen látható a rendszer komponens diagram:
 ### Szekvencia diagrammok
 Az alábbi képen ábrázoltuk a rendszer folyamatait.
 
-Az alábbi képen a regisztráció látható:
+**Az alábbi képen a regisztráció látható:**
+
 ![itsec (6) (2)-regisztráció drawio](https://user-images.githubusercontent.com/48379676/196265868-0350a804-4836-4dd4-bce7-767e7f81650e.png)
 
-Az alábbi képen a belépés látható:
+**Az alábbi képen a belépés látható:**
+
 ![itsec (6) (2)-belépés drawio](https://user-images.githubusercontent.com/48379676/196265876-4be7e4f1-7a7b-44ed-90c3-759955c80883.png)
 
-Az alábbi képen a CAFF fájl feltöltés látható:
+**Az alábbi képen a CAFF fájl feltöltés látható:**
+
 ![itsec (6) (2)-feltöltés drawio](https://user-images.githubusercontent.com/48379676/196265890-7a98e9df-eba1-4d41-aedc-34d9a887b3e1.png)
 
-Az alábbi képen a CAFF fájl letöltés látható:
+**Az alábbi képen a CAFF fájl letöltés látható:**
+
 ![itsec (6) (2)-letöltés drawio](https://user-images.githubusercontent.com/48379676/196265908-530624c2-0e57-4b0d-9d7f-c86c7c83769e.png)
 
-Az alábbi képen a CAFF fájl törlése látható:
+**Az alábbi képen a CAFF fájl törlése látható:**
+
 ![itsec (6) (2)-CaffTörlése drawio](https://user-images.githubusercontent.com/48379676/196266033-995c3a89-391f-48ed-8630-4ea8cf2cfb6d.png)
 
-Az alábbi képen a CAFF fájl keresése látható:
+**Az alábbi képen a CAFF fájl keresése látható:**
+
 ![itsec (6) (2)-keresés drawio](https://user-images.githubusercontent.com/48379676/196266042-109fccf9-fb19-4ff1-9095-9fb25803e546.png)
 
-Az alábbi képen a megjegyzés hozzáadása látható:
+**Az alábbi képen a megjegyzés hozzáadása látható:**
+
 ![itsec (6) (2)-megjegyzés drawio](https://user-images.githubusercontent.com/48379676/196266040-d4ef823a-8188-420a-986f-726b24fe3753.png)
 
-Az alábbi képen a megjegyzés törlése látható:
+**Az alábbi képen a megjegyzés törlése látható:**
+
 ![itsec (6) (2)-megjegyzésTörlése drawio](https://user-images.githubusercontent.com/48379676/196266037-38ccf5ec-d995-401b-b84b-781c7655a328.png)
 
-Az alábbi képen a megjegyzés módosítása látható:
+**Az alábbi képen a megjegyzés módosítása látható:**
+
 ![itsec (6) (2)-megjegyzésMódosítás drawio](https://user-images.githubusercontent.com/48379676/196266031-79ff4696-b938-41d6-a18f-20a19ad6b807.png)
 
 
