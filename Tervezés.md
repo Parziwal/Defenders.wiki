@@ -106,24 +106,24 @@ Az alábbi képen látható a rendszer komponens diagram:
 ![itsec (6) (2)-komponens drawio](https://user-images.githubusercontent.com/48379676/196265837-6b0dab88-8ecd-44d0-94f4-ada30c984dce.png)
 
 A képen az alábbi interfészeket definiáltuk:
-** Regisztráció
-* Email cím és jelszó megadásával bárki létre tud hozni egy új felhasználót
-** Bejelentkezés
-* Korábban regisztrált adatokkal történő belépés
-** CAFF feltöltése
-* Bejelentkezett felhasználók fel tudnak tölteni CAFF fájlokat
-** CAFF letöltése
-* Bejelentkezett felhasználók le tudnak tölteni CAFF fájlokat
-** CAFF törlés
-* Admin jogosultsággal rendelkező felhasználó tudja törölni a korábban feltöltött CAFF fájlokat
-** CAFF keresés
-* Bejelentkezett felhasználók keresni tudnak a CAFF fájlok között
-** Megjegyzés írása
-* Bejelentkezett felhasználók megjegyzéseket tudna írni a CAFF fájlokhoz
-** Megjegyzés módosítása
-* Admin jogosultsággal rendelkező felhasználó tudja módosítani a korábban hozzáadott megjegyzéseket
-** Megjegyzés törlése
-* Admin jogosultsággal rendelkező felhasználó tudja törölni a korábban hozzáadott megjegyzéseket
+* Regisztráció
+  * Email cím és jelszó megadásával bárki létre tud hozni egy új felhasználót
+* Bejelentkezés
+  * Korábban regisztrált adatokkal történő belépés
+* CAFF feltöltése
+  * Bejelentkezett felhasználók fel tudnak tölteni CAFF fájlokat
+* CAFF letöltése
+  * Bejelentkezett felhasználók le tudnak tölteni CAFF fájlokat
+* CAFF törlés
+  * Admin jogosultsággal rendelkező felhasználó tudja törölni a korábban feltöltött CAFF fájlokat
+* CAFF keresés
+  * Bejelentkezett felhasználók keresni tudnak a CAFF fájlok között
+* Megjegyzés írása
+  * Bejelentkezett felhasználók megjegyzéseket tudna írni a CAFF fájlokhoz
+* Megjegyzés módosítása
+  * Admin jogosultsággal rendelkező felhasználó tudja módosítani a korábban hozzáadott megjegyzéseket
+* Megjegyzés törlése
+  * Admin jogosultsággal rendelkező felhasználó tudja törölni a korábban hozzáadott megjegyzéseket
 
 
 
