@@ -99,8 +99,29 @@ A támadó modellben az egyes assetek gyengeségeit mérjük fel és azt hogy mi
 Az alkalmazás funkcióihoz csak hitelesített felhasználók férhetnek hozzá. A hitelesítés böngészőn keresztül történik jelszó alapú authentikációval. A felhasználói fiókok biztonságának növelése érdekében a jelszavak formátumára szabályokat vezetünk be: legalább 8 karaktert hosszúnak kell lenniük, kis- és nagy betűt, valamint speciális karaktert is kell tartalmazniuk. A rendszerben kétféle szerepkört különböztetünk meg általános és admin jogkörű felhasználókat, így az egyes műveletek végrehajtása előtt ellenőriznünk kell az aktuális felhasználó jogosultságát az autorizációs mechanizmus segítségével. Az alkalmazásban az adminisztrátorok teljes jogkörrel rendelkeznek és minden funkcióhoz hozzáférhetnek, így annak érdekében, hogy ne éljenek ezzel vissza és a tetteikért felelőségre vonhatók legyenek a végrehajtott műveleteket naplózni kell. A felhasználók személyes adatait a szivárgás és az illetéktelen hozzáférés ellen védeni kell titkosítással, illetve a jelszavakat hashelve és sózva kell eltárolni. A felhasználó böngészője és a szerver között biztonságos kapcsolatot kell biztosítanunk a lehallgatás és a megszemélyesítéses támadások ellen.
 
 ## Architektúra tervek
+![itsec (6) (2)-komponens drawio](https://user-images.githubusercontent.com/48379676/196265837-6b0dab88-8ecd-44d0-94f4-ada30c984dce.png)
 
-...
+![itsec (6) (2)-regisztráció drawio](https://user-images.githubusercontent.com/48379676/196265868-0350a804-4836-4dd4-bce7-767e7f81650e.png)
+
+![itsec (6) (2)-belépés drawio](https://user-images.githubusercontent.com/48379676/196265876-4be7e4f1-7a7b-44ed-90c3-759955c80883.png)
+
+![itsec (6) (2)-feltöltés drawio](https://user-images.githubusercontent.com/48379676/196265890-7a98e9df-eba1-4d41-aedc-34d9a887b3e1.png)
+
+![itsec (6) (2)-letöltés drawio](https://user-images.githubusercontent.com/48379676/196265908-530624c2-0e57-4b0d-9d7f-c86c7c83769e.png)
+
+![itsec (6) (2)-CaffTörlése drawio](https://user-images.githubusercontent.com/48379676/196266033-995c3a89-391f-48ed-8630-4ea8cf2cfb6d.png)
+
+![itsec (6) (2)-keresés drawio](https://user-images.githubusercontent.com/48379676/196266042-109fccf9-fb19-4ff1-9095-9fb25803e546.png)
+
+![itsec (6) (2)-megjegyzés drawio](https://user-images.githubusercontent.com/48379676/196266040-d4ef823a-8188-420a-986f-726b24fe3753.png)
+
+![itsec (6) (2)-megjegyzésTörlése drawio](https://user-images.githubusercontent.com/48379676/196266037-38ccf5ec-d995-401b-b84b-781c7655a328.png)
+
+![itsec (6) (2)-megjegyzésMódosítás drawio](https://user-images.githubusercontent.com/48379676/196266031-79ff4696-b938-41d6-a18f-20a19ad6b807.png)
+
+
+
+
 
 ## Tesztelési tervek
 
