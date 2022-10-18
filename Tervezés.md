@@ -9,7 +9,8 @@ A rendszerben 2 típusú felhasználó szerepel: egyszerű felhasználók és ad
   - A CAFF fájlokhoz képes megjegyzést fűzni.
   - A felhasználó tudja módosítani a saját személyes adatait.
 - Az adminisztrátor use case-ei a felhasználó képességein kívül: 
-  - CAFF fájl törlése 
+  - CAFF fájl törlése
+  - Felhasználó törlése
   - Megjegyzés törlése 
   - Megjegyzés módosítása
 
