@@ -27,6 +27,8 @@ Mivel az alkalmazásban két féle felhasználó lehetséges, ezért két külö
 ## Biztonsági követelmények
 A funkcionális követelmények meghatározása után felvázolhatóvá válik a rendszer és annak környezete. A rendszert felhasználók és adminisztrátorok használhatják. A rendszerben szükség lesz a felhasználók adatainak, valamint a rendszer által menedzselendő CAFF fájlok tárolására. A felhasználókkal történő interakció bizalmi kérdéseket vet fel.
 
+#### A rendszer és környezete
+
 ![Use case diagram for user](https://github.com/Parziwal/Defenders/blob/main/images/security_requirements.jpg)
 
 A rendszer biztonsági követelményei a CIA és AAA kategóriába sorolhatók:
@@ -70,6 +72,8 @@ Az emberi assetek közé tartoznak a felhasználók, akik az alkalmazásunkat ha
 #### Logikai assetek
 
 A rendszert a felhasználók böngészőn keresztül fogják használni. Az alkalmazás funkcióinak eléréséhez a felhasználóknak hitelesíteni kell magukat, ezért szükség lesz egy authentikációs komponensre. Az authentikációs komponens a felhasználó adataihoz a felhasználói adatkezelő elemen keresztül férhet hozzá, ami egy adatbázisban kezeli ezeket az adatokat. A felhasználók is ezen komponens segítségével kérdezhetik le és módosíthatják személyes adataikat. A rendszerben lévő CAFF kezelő komponens menedzseli a CAFF fájlokat, mint keresés, feltöltés, letöltés, törlés és megjegyzések kezelése. A CAFF parser natív komponens által dolgozza fel ezen fájlokat és a felhasználó számára értelmezhető formátumra hozza. Az alkalmazás egyes műveleteinek engedélyezését vagy tiltását a hozzáférés védelmi komponens biztosítja. Így például a felhasználók nem férhetnek hozzá egymás személyes adataihoz, illetve csak az adminnak van jogosultsága a CAFF fájlok és megjegyzéseik módosításához és törléséhez. Végül van egy naplózó komponens, ami a az alkalmazásban végzett műveleteket rögzíti egy log fájlba.
+
+#### A rendszer adatfolyam ábrája
 
 ![System data flow diagram](https://github.com/Parziwal/Defenders/blob/main/images/system_data_flow_diagram.jpg)
 
