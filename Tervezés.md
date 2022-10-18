@@ -100,7 +100,12 @@ A támadó modellben az egyes assetek gyengeségeit mérjük fel és azt hogy mi
 
 ## Szükséges biztonsági funkcionalitások
 
-Az alkalmazás funkcióihoz csak hitelesített felhasználók férhetnek hozzá. A hitelesítés böngészőn keresztül történik jelszó alapú authentikációval. A felhasználói fiókok biztonságának növelése érdekében a jelszavak formátumára szabályokat vezetünk be: legalább 8 karaktert hosszúnak kell lenniük, kis- és nagy betűt, valamint speciális karaktert is kell tartalmazniuk. A rendszerben kétféle szerepkört különböztetünk meg általános és admin jogkörű felhasználókat, így az egyes műveletek végrehajtása előtt ellenőriznünk kell az aktuális felhasználó jogosultságát az autorizációs mechanizmus segítségével. Az alkalmazásban az adminisztrátorok teljes jogkörrel rendelkeznek és minden funkcióhoz hozzáférhetnek, így annak érdekében, hogy ne éljenek ezzel vissza és a tetteikért felelőségre vonhatók legyenek a végrehajtott műveleteket naplózni kell. A felhasználók személyes adatait a szivárgás és az illetéktelen hozzáférés ellen védeni kell titkosítással, illetve a jelszavakat hashelve és sózva kell eltárolni. A felhasználó böngészője és a szerver között biztonságos kapcsolatot kell biztosítanunk a lehallgatás és a megszemélyesítéses támadások ellen.
+- Az alkalmazás funkcióihoz csak hitelesített felhasználók férhetnek hozzá. A hitelesítés böngészőn keresztül történik jelszó alapú authentikációval.
+- A felhasználói fiókok biztonságának növelése érdekében a jelszavak formátumára szabályokat vezetünk be: legalább 8 karaktert hosszúnak kell lenniük, kis- és nagy betűt, valamint speciális karaktert is kell tartalmazniuk.
+- A rendszerben kétféle szerepkört különböztetünk meg általános és admin jogkörű felhasználókat, így az egyes műveletek végrehajtása előtt ellenőriznünk kell az aktuális felhasználó jogosultságát az autorizációs mechanizmus segítségével.
+- Az alkalmazásban az adminisztrátorok teljes jogkörrel rendelkeznek és minden funkcióhoz hozzáférhetnek, így annak érdekében, hogy ne éljenek ezzel vissza és a tetteikért felelőségre vonhatók legyenek a végrehajtott műveleteket naplózni kell.
+- A felhasználók személyes adatait a szivárgás és az illetéktelen hozzáférés ellen védeni kell titkosítással, illetve a jelszavakat hashelve és sózva kell eltárolni.
+- A felhasználó böngészője és a szerver között biztonságos kapcsolatot kell biztosítanunk a lehallgatás és a megszemélyesítéses támadások ellen.
 
 ## Architektúra tervek
 
