@@ -45,6 +45,28 @@ A naplózást a (Serialog)[https://serilog.net] könyvtár segítségével való
 
 # Frontend
 
+Az alkalmazás kliensoldali részének a megvalósításához az Angular keretrendszert használtuk. A választás azért erre a keretrendszerre eset, mert modern eszközöket biztosít a felhasználói felületek kialakításához. Az oldalakat komponensekből építettük fel. A komponensek stílusának kialakításához a Bootstrap CSS könyvtárat használtuk. A szerveroldali kommunikációt kiszerveztük önálló szolgáltatásokba. Ezeknek a szolgáltatásoknak a megvalósítását az NSwagStudio eszköz automatikusan generálta.
+
+## Oldalak
+
+### Kezdőképernyő
+
+Ezt az oldalt a HomeComponent valósítja meg. Ez az oldal fogadja a felhasználót, amikor először megnyitja az alkalmazást. Itt a logó alatt megtalálható a bejelentkezés gomb, aminek a segítségével elkezdhei a felhasználó a bejelentkezési folyamatot.
+
+### Bejelentkezési oldal
+
+### Regisztrációs oldal
+
+### CAFF list oldal
+
+Ezt az oldalt a ListPageComponent valósítja meg. Itt láthatja a felhasználó az összes feltöltött CAFF fájl alapvető adatait. Lehetőség van innen megnyitni a CAFF fájlok részletes adatait tartalmazó oldalakat is. Emellett az oldal tetején biztosítunk egy keresősávot, ahol a begépelt szöveg alapján keresni lehet a CAFF fájlok között. Ezen az oldalon kapott helyet a fájlfeltöltés gomb is, amivel új CAFF fájlt tudunk feltölteni a számítógépünkről az alkalmazásba.
+
+### CAFF részletek oldal
+
+### Call-back komponensek
+
+A bejelentkezés és kijelentkezés során szükség van úgynevezett callback komponensekre. Ezek a komponensek nem jelenítenek meg a felhasználó számára információt, funkciójuk az, hogy kliensoladlon kezeljék a felhasználót azonosító tokent, majd átirányítsák a megfelelő oldalra.
+
 # Parser
 
 # Kód analízis eszköz
