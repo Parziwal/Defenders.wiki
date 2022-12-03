@@ -1,0 +1,46 @@
+# Backend
+
+## Felépítés
+
+A backend 3 részből épül fel az alábbiak szerint:
+- `CaffWebApp.Api`: A Web API az authentikációs szerver egy védett erőforrása, ami a webalkalmazás szolgáltatásaihoz biztosít hozzáférést az arra jogosult felhasználóknak. A szerver authentikációért felelős részei is itt vannak megvalósítva.
+- `CaffWebApp.BLL`: Az üzleti logikai réteg, kezeli az üzleti folyamatokat és összetettebb adatmódosítási feladatokat valósít meg.
+- `CaffWebApp.DAL`: Az adatelérési réteg, ami az adatbázis kontextust, modelleket és a migrációs fájlokat tartalmazza.
+
+Emellett az egyes rétegek unit és integrációs tesztjei a `CaffWebApp.Test` projektben találhatók.
+
+## API réteg
+
+Az API réteg egy ASP.NET Web API típusú .NET 6-os projekt. Az egyes API végpontok swagger leíróval dokumentáltak az alábbi képen látható módon:
+
+![API_Swagger](https://user-images.githubusercontent.com/22746260/205429554-763432bd-5df1-4aa9-ad6e-6b4b146ff6b8.png)
+
+### Authentikáció, Authorizáció, Felhasználókezelés
+
+Az authentikációt a [Duende IdentityServer](https://github.com/DuendeSoftware/IdentityServer) segítségével valósítottuk meg, ami egy OpenID Connect és OAuth 2.0-re épülő keretrendszer, így a lehető legjobb támogatást és biztonságot nyújtja ASP.NET környezetben.
+
+Az alkalmazásban PKCE-enhanced Authorization Code Flow használtunk, ami az egyik legbiztonságosabb megoldások SPA alklamazások authentikációjára. A lényege, hogy a kliens nem tárolhat el biztonságosan "secretet", mivel a forrása elérhető a böngésző számára. Így az OAuth 2.0 Authorization flow egyik típusúsa erre nyújt egy megoldást a PKCE használatával. A PKCE által továbbfejlesztett engedélyezési kódfolyam egy, a hívó alkalmazás által létrehozott titkot vezet be, amelyet az authorization szerver ellenőrizhet, ez a Code Verifier. Így egy rosszindulatú támadó csak az Authorization Code-ot tudja elkapni, és nem tudja kicserélni tokenre a Code Verifier nélkül. Emellett a kliens az access tokent közvetlenül nem kérheti le az Auth szervertől, hanem először kap egy authorization kódot, aminek és a Code Verifier-nek segítségével kérheti azt le.
+
+A bejelentkezési, regisztrációs és felhasználó kezeléshez kapcsolódó oldalak implementációjához szerver oldalon renderelt Razor Pages oldalakat használtunk, amihez az ASP.NET Identity alapból nyújtott támogatást, mint például a felhasználók tárolása, jelszavak hashelése és a szerepkörök menedzselése. Az Angular frontend-ből a backend felé a felhasználó JWT token segítségével authentikája magát, illetve ebben a token-ben van a felhasználó szerepköre is, amely alapján az egyes API végpontokban ellenőrzi a jogosultságát.
+
+## BLL réteg
+
+Az alkalmazás üzleti funkció, szolgáltatásai és az adatátviteli objektumok (Data Transfer Objects) ebben a rétegben találhatók. Az itt található `CaffService` felelős a Caff fájlok fel és letöltésének kezeléséért, illetve a metaadatok lekéréséért. A `CommentService` felelős a Caff fájlokhoz tartozó kommentek kezeléséért. A `UserService` a rendszerben lévő felhasználók lekérdezését és törlését végzi. Végül a `ParserService` osztályban van összeintegrálva a backend alkalmazás a C++ parser-al, vagyis itt történik a feltöltött Caff fájlok feldolgozása. A C++ parser használatához leforsítottuk azt DLL fájllá, majd a DllImport attribútum segítségével behivatkoztuk.
+
+## DAL réteg
+
+Az alkalmazás Code First megközelítést választottunk, vagyis az ebben a rétegben lévő C# modell és kontextus osztályokból generáljuk ki az SQL scriptet, amivel migráljuk, majd az adatbázist. Az adatbázis egy Microsoft SQL Server használja, aminek eléréshez Enity Framework Core-t használtunk. 
+
+## Tesztelés
+
+A tesztelés során unit és integrációs teszteket készítettünk. A unit tesztekkel a BLL réteg szolgáltatásait teszteltük ki függőségeik nélkül. Az adatbázis kimock-olásához egy memóriabeli SQLite adatbázist használtunk. Az integrációs teszteknél már az alkalmazást valódi függőségeivel teszteltük, vagyis az adatbázisnak már a ténylegesen is használt MSSQL alkalmaztuk, a JWT token-es authentikációt is leellenőriztük, és a parser-t sem mock-oltuk ki. Az egyes tesztek függetlenségének megőrzéséért mindegyik teszt egy tranzakcióban futott, amit a teszt végeztével rollback-eltünk. A JWT tokenes authentikációnál mock-oltuk a BackChannelt, hogy az openid-configuration és az openid-jwk fájlokhoz hozzáférhessünk manuális módon. Végül HttpClient-el végighívtuk az összes API végpontot, minden ágat lefedve. Az tesztelési eredmények az alább láthatók: 
+
+![TestResult](https://user-images.githubusercontent.com/22746260/205430842-f703c7c3-0071-4c61-b05a-2408e29c7c1f.png)
+
+![TestCoverage](https://user-images.githubusercontent.com/22746260/205430893-038e2239-fafb-4c44-ab34-fa88a9676650.png)
+
+## Naplózás
+
+# Frontend
+
+# Parser
