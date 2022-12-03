@@ -54,6 +54,6 @@ A teljes kódbázis, vagyis a natív C++ komponens, az ASP.NET backend és Angul
 Minden a három részhez külön workflow definiáltunk, amik csak az adót rész módsítása esetén futnak le a main brach-be történő pull request nyitásakor, illetve a mergelés után. A main ágra külön branch protection definiáltunk, hogy közvetlenül ne lehessen a main ágat módosítani, és minden esetben lefussanak a kiértékelése.
 
 Az SonarCloud által generált kiértékelések az alább találhatók:
-- (Backend)[https://sonarcloud.io/summary/overall?id=Parziwal_Defenders_API]
-- (Frontend)[https://sonarcloud.io/summary/overall?id=Parziwal_Defenders_Frontend]
-- (Parser)[https://sonarcloud.io/summary/overall?id=Parziwal_Defenders_Parser]
+- [Backend](https://sonarcloud.io/summary/overall?id=Parziwal_Defenders_API)
+- [Frontend](https://sonarcloud.io/summary/overall?id=Parziwal_Defenders_Frontend)
+- [Parser](https://sonarcloud.io/summary/overall?id=Parziwal_Defenders_Parser)
