@@ -63,6 +63,8 @@ Ezt az oldalt a ListPageComponent valósítja meg. Itt láthatja a felhasználó
 
 ### CAFF részletek oldal
 
+Ezt az oldalt a DetailsPageCompoment valósítja meg. A felhasználó itt tudja megnézni a CAFF fájl tulajdonságait és magát az animált képet, illetve le is tudja tölteni, ha szeretné. A felhasználók megjegyzéseket is tudnak hozzáadni az egyes CAFF fájlokhoz. A megjegyzések kezelését kiszerveztük egy külön CommentComponent komponensbe. Ha a bejelentkezett felhasználó rendelkezik Admin jogosultsággal, akkor ezen az oldalon tudja törölni az egyes CAFF fájlokat. Emellett ő tudja módosítani és törölni is a hozzáadott megjegyzéseket.
+
 ### Call-back komponensek
 
 A bejelentkezés és kijelentkezés során szükség van úgynevezett callback komponensekre. Ezek a komponensek nem jelenítenek meg a felhasználó számára információt, funkciójuk az, hogy kliensoladlon kezeljék a felhasználót azonosító tokent, majd átirányítsák a megfelelő oldalra.
