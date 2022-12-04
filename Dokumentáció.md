@@ -61,7 +61,6 @@ A felhasználó ezen az oldalon tud bejelentkezni az email címe és a jelszava 
 
 ![Login](https://user-images.githubusercontent.com/22746260/205486092-edc351d3-b96b-4cdf-889b-064b2a41d45a.png)
 
-
 ### Regisztrációs oldal
 
 A felhasználó az adatai megadása után ezen az oldalon tud fiókot létrehozni.
@@ -97,6 +96,28 @@ A felhasználó ezen az oldalon tudja megváltoztatni adatait.
 ![ManageAccount](https://user-images.githubusercontent.com/22746260/205486331-ce6f10ee-befd-4dbe-b50d-777be62410b3.png)
 
 # Parser
+
+## Fordítás
+
+A natív parser forráskódja az src/CaffWebApp.Parser mappában található a Makefile-lal együtt. A fordításhoz szükségesek a forrásfájlok és a g++ fordítóeszköz. A fordítás az egyszerű `make` paranccsal lehetséges. Ez létrehoz egy CaffParser futtatható fájlt. A `make clean` parancs pedig törli a generált binárisokat.
+
+## Használat
+
+A használat nagyon egyszerű. A program pontosan egy paramétert vár, ami a CAFF fájl elérési útvonala. A program elkészít egy GIF fájlt, kiírja a metaadatokat a konzolra és készít egy `.metadata` fájlt is mellette, amelyet beolvas a backend, hogy el tudja menteni az adatbázisba, majd kitörli a metadata fájlt. Az alábbi képen látható a konzolos kimenete a futásnak.
+
+![ConsoleParser](https://user-images.githubusercontent.com/61208246/205511701-d5d7f6b0-04e5-4a73-9304-0c49d0eeca0e.png)
+
+Emellett a dinamikusan csatolt dll fájlként is lehet importálni az adott technológiához megfelelő módszerrel, majd meghívni az `int ParseCaffFile(const char* filePath, const char* outputPath)` metódust, amely egy számot ad vissza, amellyel jelzi, hogy ha sikeres volt a feldolgozás (0, ha igen) és paraméterül várja a caff file elérési útvonalát, illetve a kimeneti fájl elérési útvonalát. A kimeneti fájlt létrehozza és sikeres futás esetén GIF fájlt hoz létre.
+
+## Külső könyvtár
+
+A natív parsert a parser beadási idejére nem GIF hanem BMP formátumba mentettük ki. Ez annyi BMP képet jelentett ahány CIFF kép volt a CAFF fájlban. A végső beadásnál is minden maradt a régi, csak a bemenet ellenőrzése után már nem különböző BMP fájlokat hozunk létre, hanem egy GIF fájlt, amit a [gifanim](https://github.com/fyngyrz/gifanimcplusplus) könyvtár segítségével készítünk el.
+
+## Memória szivárgás vizsgálat
+
+A memory leak vizsgálatához a valgrind Memcheck funkcióját használtuk
+
+![image](https://user-images.githubusercontent.com/61208246/205515419-31bfa04e-62a5-4848-85c7-cad14f83770d.png)
 
 # Kód analízis eszköz
 
