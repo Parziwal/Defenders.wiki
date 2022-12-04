@@ -41,7 +41,7 @@ A tesztelés során unit és integrációs teszteket készítettünk. A unit tes
 
 ## Naplózás
 
-A naplózást a (Serialog)[https://serilog.net] könyvtár segítségével valósítottuk meg. Alapvetően minden az API-hoz beérkező kérést naplózunk a consol-ra és fájlba is.
+A naplózást a [Serialog](https://serilog.net) könyvtár segítségével valósítottuk meg. Alapvetően minden az API-hoz beérkező kérést naplózunk a consol-ra és fájlba is.
 
 # Frontend
 
@@ -53,30 +53,48 @@ Az alkalmazás kliensoldali részének a megvalósításához az Angular keretre
 
 Ezt az oldalt a HomeComponent valósítja meg. Ez az oldal fogadja a felhasználót, amikor először megnyitja az alkalmazást. Itt a logó alatt megtalálható a bejelentkezés gomb, aminek a segítségével elkezdhei a felhasználó a bejelentkezési folyamatot.
 
+![Home](https://user-images.githubusercontent.com/22746260/205486071-5a578805-4629-4af5-b9a5-7694603974b3.png)
+
 ### Bejelentkezési oldal
 
 A felhasználó ezen az oldalon tud bejelentkezni az email címe és a jelszava megadása után. A jelszónak tartalmaznia kell kis és nagy betűt, számot és speciális karakter, minimum 8 hosszúnak kell lennie. A felhasználó nem rendelkezik még fiókkal, akkor erről az oldalról tud elnavigálni a regisztrációs oldalra.
+
+![Login](https://user-images.githubusercontent.com/22746260/205486092-edc351d3-b96b-4cdf-889b-064b2a41d45a.png)
+
 
 ### Regisztrációs oldal
 
 A felhasználó az adatai megadása után ezen az oldalon tud fiókot létrehozni.
 
+![Register](https://user-images.githubusercontent.com/22746260/205486106-7108f50d-fea9-41dd-aafb-3923855d1f3a.png)
+
 ### CAFF list oldal
 
 Ezt az oldalt a ListPageComponent valósítja meg. Itt láthatja a felhasználó az összes feltöltött CAFF fájl alapvető adatait. Lehetőség van innen megnyitni a CAFF fájlok részletes adatait tartalmazó oldalakat is. Emellett az oldal tetején biztosítunk egy keresősávot, ahol a begépelt szöveg alapján keresni lehet a CAFF fájlok között. Ezen az oldalon kapott helyet a fájlfeltöltés gomb is, amivel új CAFF fájlt tudunk feltölteni a számítógépünkről az alkalmazásba.
+
+![CaffList](https://user-images.githubusercontent.com/22746260/205486236-2ba2fbc4-e794-4ab5-9bd9-6d7bdf9ff0a3.png)
 
 ### CAFF részletek oldal
 
 Ezt az oldalt a DetailsPageCompoment valósítja meg. A felhasználó itt tudja megnézni a CAFF fájl tulajdonságait és magát az animált képet, illetve le is tudja tölteni, ha szeretné. A felhasználók megjegyzéseket is tudnak hozzáadni az egyes CAFF fájlokhoz. A megjegyzések kezelését kiszerveztük egy külön CommentComponent komponensbe. Ha a bejelentkezett felhasználó rendelkezik Admin jogosultsággal, akkor ezen az oldalon tudja törölni az egyes CAFF fájlokat. Emellett ő tudja módosítani és törölni is a hozzáadott megjegyzéseket.
 
+![CaffDetails](https://user-images.githubusercontent.com/22746260/205486181-a5185ef2-558e-4ae7-bfc3-a6834812f1da.png)
+
 ### Admin oldal
 
 Ezt az oldalt az AdminPageComponent valósítja meg. Erre az oldalra csak az Admin jogusultságú felhasználók tudnak elnavigálni. Itt látják a felhasználókat, ha szükséges tudnak törölni regisztrált felhasználót.
 
+![Admin](https://user-images.githubusercontent.com/22746260/205486269-6e692e23-3e8f-4794-a5e3-ea08fd9aef81.png)
 
 ### Call-back komponensek
 
 A bejelentkezés és kijelentkezés során szükség van úgynevezett callback komponensekre. Ezek a komponensek nem jelenítenek meg a felhasználó számára információt, funkciójuk az, hogy kliensoladlon kezeljék a felhasználót azonosító tokent, majd átirányítsák a megfelelő oldalra.
+
+### Felhasználó adatainak kezelése
+
+A felhasználó ezen az oldalon tudja megváltoztatni adatait.
+
+![ManageAccount](https://user-images.githubusercontent.com/22746260/205486331-ce6f10ee-befd-4dbe-b50d-777be62410b3.png)
 
 # Parser
 
