@@ -55,7 +55,11 @@ Ezt az oldalt a HomeComponent valósítja meg. Ez az oldal fogadja a felhasznál
 
 ### Bejelentkezési oldal
 
+A felhasználó ezen az oldalon tud bejelentkezni az email címe és a jelszava megadása után. A jelszónak tartalmaznia kell kis és nagy betűt, számot és speciális karakter, minimum 8 hosszúnak kell lennie. A felhasználó nem rendelkezik még fiókkal, akkor erről az oldalról tud elnavigálni a regisztrációs oldalra.
+
 ### Regisztrációs oldal
+
+A felhasználó az adatai megadása után ezen az oldalon tud fiókot létrehozni.
 
 ### CAFF list oldal
 
@@ -64,6 +68,11 @@ Ezt az oldalt a ListPageComponent valósítja meg. Itt láthatja a felhasználó
 ### CAFF részletek oldal
 
 Ezt az oldalt a DetailsPageCompoment valósítja meg. A felhasználó itt tudja megnézni a CAFF fájl tulajdonságait és magát az animált képet, illetve le is tudja tölteni, ha szeretné. A felhasználók megjegyzéseket is tudnak hozzáadni az egyes CAFF fájlokhoz. A megjegyzések kezelését kiszerveztük egy külön CommentComponent komponensbe. Ha a bejelentkezett felhasználó rendelkezik Admin jogosultsággal, akkor ezen az oldalon tudja törölni az egyes CAFF fájlokat. Emellett ő tudja módosítani és törölni is a hozzáadott megjegyzéseket.
+
+### Admin oldal
+
+Ezt az oldalt az AdminPageComponent valósítja meg. Erre az oldalra csak az Admin jogusultságú felhasználók tudnak elnavigálni. Itt látják a felhasználókat, ha szükséges tudnak törölni regisztrált felhasználót.
+
 
 ### Call-back komponensek
 
